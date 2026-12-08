@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>PAULANER — Один вечер. Одна история.</title>
-<meta name="description" content="Баварская традиция, искусство пивоварения, кухня и атмосфера Paulaner. Откройте для себя вечер, который хочется повторить.">
+<title>PAULANER Краснодар — ресторан-пивоварня на Лебедином озере</title>
+<meta name="description" content="Ресторан-пивоварня Paulaner в Краснодаре: баварская кухня, собственная пивоварня, банкеты, пекарня и апарт-отель Muller Bach.">
 <meta name="theme-color" content="#0a0705">
 <meta name="claude:search" content="Кинематографичный одностраничный сайт пивного ресторана Paulaner: камера управляется скроллом, шесть сцен, тёмная янтарная стилистика, центрированные заголовки, меню, история компании и кнопка бронирования. Похож на рекламный ролик.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -113,7 +113,7 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
 .btn-book{margin-top:3.4rem;padding:1.25rem 2.2rem;min-height:58px}
 .final-copy{gap:0;max-width:1000px}
 #s6.scene{padding-top:7rem;padding-bottom:7rem}
-#s6 h2{max-width:15ch;line-height:1.12;letter-spacing:.025em}
+#s6 h2{max-width:none;width:100%;line-height:1.04;letter-spacing:.025em;text-shadow:0 4px 28px #000,0 1px 5px #000}
 #s6 .eyebrow{margin-bottom:1.7rem}
 #s6 .btn{margin-top:3rem}
 .sec{background:#0b0806}
@@ -129,6 +129,32 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
 :focus-visible{outline:2px solid var(--amber);outline-offset:5px}
 @media(prefers-reduced-motion:reduce){nav a,.btn{transition:none!important}.menu-open nav a{animation:none!important}}
 
+
+/* HERO COMPOSITION + SLIDE SUPPORTING COPY */
+/* Главная сцена: исходное центральное расположение текста */
+#s1 h1{position:relative;z-index:3}
+.scene-desc{
+  width:min(620px,82vw);
+  margin:1.55rem auto 0;
+  color:#fff8ee;
+  font-size:clamp(.78rem,1.35vw,.98rem);
+  line-height:1.9;
+  letter-spacing:.075em;
+  font-weight:400;
+  text-align:center;
+  text-shadow:0 2px 18px rgba(0,0,0,.98),0 1px 3px #000;
+}
+/* Единый глубокий тон затемнения, взятый со второго слайда */
+.scene .shade{
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.68)),
+    radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.35),rgba(0,0,0,.78));
+}
+#s2 .txt,#s4 .txt{max-width:900px}
+#s2 h2,#s4 h2{color:#fffaf2;text-shadow:0 4px 28px #000,0 1px 5px #000}
+#s2 .scene-desc,#s4 .scene-desc{max-width:560px}
+#s6 h2{line-height:1.02;max-width:13ch;text-align:center;text-wrap:balance}
+#s6 .final-copy{gap:0}
 /* TABLE RESERVATION FORM */
 .booking-scene{height:auto;min-height:100svh;padding:9rem 5vw 6rem}
 .booking-scene .txt{width:min(920px,100%);margin:0 auto}
@@ -155,6 +181,12 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
  nav{gap:.65rem;padding:6rem 1rem 2.5rem}
  nav a{font-size:clamp(1.45rem,7vw,2.25rem);letter-spacing:.12em;padding:.45rem .7rem}
  nav:before{width:115vw}nav:after{width:86vw}
+
+ .scene-desc{width:min(88vw,34rem);font-size:.82rem;line-height:1.75;letter-spacing:.035em;margin-top:1.1rem;padding:0 .2rem}
+
+ #s2 .txt,#s4 .txt{padding:0 .4rem}
+ #s2 h2,#s4 h2{max-width:12ch}
+ #s6 h2{font-size:clamp(2.2rem,9.5vw,3.8rem);line-height:1.06;max-width:12ch;margin-bottom:1.5rem}
  .booking-scene{min-height:100svh;padding:6.5rem 1rem 3.5rem}
  .booking-scene h2{font-size:clamp(2.15rem,9vw,3.5rem);margin-bottom:1.5rem;max-width:13ch}
  .booking-form{padding:1.1rem .9rem}
@@ -213,77 +245,284 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
  #s1.scene{min-height:125svh}
  .sec{padding-top:5rem;padding-bottom:5rem}
 }
+
+/* Editorial dish cards — individual food photography, warm metallic details */
+.menu-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem;max-width:1280px;margin-top:3rem}
+.dish-card{position:relative;overflow:hidden;text-align:left;background:linear-gradient(145deg,rgba(38,27,17,.92),rgba(8,6,4,.98));border:1px solid rgba(226,173,98,.3);box-shadow:0 18px 48px rgba(0,0,0,.35);transition:transform .55s,border-color .4s,box-shadow .4s}
+.dish-card:hover{transform:translateY(-7px);border-color:rgba(226,173,98,.8);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 24px rgba(226,173,98,.1)}
+.dish-photo{height:clamp(170px,19vw,260px);overflow:hidden;position:relative}
+.dish-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,6,4,.65))}
+.dish-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.05);transition:transform .8s}
+.dish-card:hover .dish-photo img{transform:scale(1.06)}
+.dish-card-body{padding:1.35rem 1.4rem 1.5rem;min-height:180px;display:flex;flex-direction:column;align-items:flex-start}
+.dish-kicker{font-size:.55rem;letter-spacing:.24em;color:var(--amber);opacity:.95}
+.dish-card h3{font:400 clamp(1.25rem,2vw,1.8rem)/1.08 var(--serif);letter-spacing:.045em;margin:.7rem 0;color:#fff7ec}
+.dish-card p{font-size:.7rem;line-height:1.7;letter-spacing:.035em;color:#e8d9c7;opacity:.82}
+.dish-card strong{margin-top:auto;padding-top:1rem;font:500 1rem var(--sans);letter-spacing:.12em;color:#f0bd76}
+.feature-sec .inner{max-width:850px}
+.feature-sec .lead{max-width:62ch}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(226,173,98,.35)}
+.foot a:hover{color:var(--amber)}
+@media(max-width:760px){
+ .menu-cards{grid-template-columns:1fr;gap:1rem;margin-top:1.8rem}
+ .dish-card{display:grid;grid-template-columns:40% 1fr;min-height:150px}
+ .dish-photo{height:100%;min-height:150px}
+ .dish-card-body{padding:1rem .9rem;min-height:150px}
+ .dish-card h3{font-size:1.2rem;margin:.5rem 0}
+ .dish-card p{font-size:.66rem;line-height:1.5}
+ .dish-card strong{font-size:.9rem;padding-top:.6rem}
+ .dish-kicker{font-size:.48rem;letter-spacing:.13em}
+ .feature-sec{min-height:78svh;padding:5.5rem 1.1rem}
+}
+@media(max-width:390px){.dish-card{grid-template-columns:37% 1fr}.dish-card-body{padding:.85rem .75rem}.dish-card h3{font-size:1.08rem}}
+
+
+/* Paulaner original-site structure: editorial header, hero and service index */
+header{background:linear-gradient(180deg,rgba(8,6,4,.86),rgba(8,6,4,.42));backdrop-filter:blur(14px);padding-top:calc(1.05rem + env(safe-area-inset-top,0px));padding-bottom:1.05rem;gap:2rem}
+.header-left{display:flex;align-items:center;gap:2.4rem;min-width:0}
+.header-nav{display:flex;align-items:center;gap:clamp(1rem,2.1vw,2.2rem)}
+.header-nav a,.header-contact{font:500 .62rem var(--sans);letter-spacing:.16em;color:rgba(255,247,236,.88);text-decoration:none;white-space:nowrap;transition:color .25s}
+.header-nav a:hover,.header-contact:hover{color:var(--amber)}
+.header-meta{display:flex;align-items:center;gap:1.4rem}
+.header-contact{text-align:right;line-height:1.7}
+.header-contact strong{display:block;color:#fff7ec;font-size:.83rem;letter-spacing:.1em}
+.header-burger{display:none}
+#s1.scene{min-height:100svh}
+#s1 .bg{object-position:center 55%;filter:saturate(.88) contrast(1.08) brightness(.65)}
+#s1 .shade{background:linear-gradient(90deg,rgba(6,5,4,.58),rgba(6,5,4,.12) 60%,rgba(6,5,4,.28)),linear-gradient(0deg,rgba(6,5,4,.64),transparent 58%,rgba(6,5,4,.34))}
+#s1 .hero-copy{align-items:center;text-align:center;width:min(1100px,88vw);margin-top:0}
+#s1 h1{font-size:clamp(4.5rem,13vw,11rem);letter-spacing:.08em}
+#s1 .sub{font-size:clamp(.7rem,1.1vw,.9rem);letter-spacing:.3em;margin-top:1.2rem}
+.hero-kicker{color:var(--amber);font-size:.65rem;letter-spacing:.35em;margin-bottom:1.4rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.hero-actions .btn{margin-top:0}
+.site-intro{position:relative;background:#0d0906;padding:1.3rem clamp(1.2rem,5vw,5rem);border-bottom:1px solid rgba(217,164,91,.2)}
+.site-intro-inner{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(217,164,91,.2)}
+.site-intro-item{background:#0d0906;padding:1.5rem 1.4rem;text-align:left;text-decoration:none;color:var(--ink);transition:background .3s}
+.site-intro-item:hover{background:#21160d}
+.site-intro-item span{display:block;color:var(--amber);font-size:.55rem;letter-spacing:.25em;margin-bottom:.6rem}
+.site-intro-item strong{font:400 1.45rem var(--serif);letter-spacing:.06em}
+.section-head{max-width:1100px;margin:0 auto 2.4rem}
+.delivery-cats{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin:2.2rem auto 0;max-width:980px}
+.delivery-cats span{border:1px solid rgba(217,164,91,.38);padding:.75rem 1rem;color:#f0dfc9;font-size:.62rem;letter-spacing:.13em}
+.section-eyebrow{font-size:.62rem;letter-spacing:.32em;color:var(--amber);margin-bottom:1.2rem}
+@media(max-width:1050px){.header-left{gap:1.4rem}.header-nav{gap:.9rem}.header-nav a{font-size:.55rem;letter-spacing:.1em}.header-contact{display:none}}
+@media(max-width:760px){
+ header{padding:calc(.9rem + env(safe-area-inset-top,0px)) 1rem .9rem;gap:1rem}
+ .header-left{gap:0}.header-nav{display:none}.header-contact{display:block;font-size:.55rem;letter-spacing:.04em}.header-contact strong{font-size:.7rem}
+ .burger{display:block;flex:0 0 34px}
+ #s1 .hero-copy{align-items:center;text-align:center;margin-top:2vh;width:94vw}
+ #s1 h1{font-size:clamp(3.5rem,17vw,6.5rem)}
+ #s1 .sub{letter-spacing:.17em;font-size:.66rem}
+ .hero-kicker{font-size:.56rem;letter-spacing:.22em}
+ .hero-actions{justify-content:center;width:100%;gap:.6rem}.hero-actions .btn{width:min(100%,250px)}
+ .site-intro{padding:0}.site-intro-inner{grid-template-columns:repeat(2,1fr)}
+ .site-intro-item{padding:1.1rem .9rem}.site-intro-item strong{font-size:1.2rem}
+ .delivery-cats{gap:.45rem}.delivery-cats span{font-size:.56rem;padding:.65rem .7rem}
+}
+
+/* ЕДИНЫЙ ОТТЕНОК ЗАТЕМНЕНИЯ ДЛЯ ВСЕХ ФОНОВ — КАК В РАЗДЕЛЕ ДОСТАВКИ */
+.scene .bg,.sec .bg{filter:brightness(.5) saturate(1.1) blur(1.5px)!important}
+.scene .shade,.sec .shade,.sec .dim{background:rgba(0,0,0,.68)!important}
+#s1 .hero-copy{align-items:center;text-align:center;margin:0 auto;width:min(1100px,90vw)}
+#s1 .hero-kicker,#s1 h1,#s1 .sub{text-align:center}
+
+
+/* FINISHING PASS: editorial direction strip, brewery motif and centered booking */
+.site-intro{padding:clamp(1.5rem,3vw,2.7rem) clamp(1rem,4vw,4rem);background:radial-gradient(ellipse at 50% 0%,rgba(180,112,48,.15),transparent 58%),linear-gradient(135deg,#100b07 0%,#080604 55%,#171008 100%);border-top:1px solid rgba(226,173,98,.18);border-bottom:1px solid rgba(226,173,98,.28)}
+.site-intro-inner{max-width:1400px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.65rem,1.3vw,1.2rem);background:transparent}
+.site-intro-item{position:relative;isolation:isolate;overflow:hidden;min-height:145px;padding:1.45rem 1.35rem 1.3rem;text-align:left;background:linear-gradient(145deg,rgba(42,28,16,.88),rgba(12,9,6,.96));border:1px solid rgba(226,173,98,.28);box-shadow:inset 0 1px rgba(255,235,202,.05),0 12px 30px rgba(0,0,0,.2);transition:transform .35s,border-color .35s,background .35s}
+.site-intro-item:before{content:none!important;display:none!important}
+.site-intro-item:after{content:"";position:absolute;left:1.35rem;bottom:1rem;width:34px;height:1px;background:var(--amber);transition:width .35s}
+.site-intro-item:hover{transform:translateY(-4px);border-color:rgba(226,173,98,.65);background:linear-gradient(145deg,rgba(57,37,20,.96),rgba(15,10,6,.98))}
+.site-intro-item:hover:after{width:64px}
+.site-intro-item span{font-size:.59rem;letter-spacing:.24em;color:#e5b66e;margin-bottom:1rem}
+.site-intro-item strong{display:block;max-width:15ch;font:400 clamp(1.15rem,1.65vw,1.65rem)/1.18 var(--serif);letter-spacing:.045em;color:#fff4e5}
+.brewery-beer-art{display:none!important}
+#brewery{isolation:isolate;background:#030303}
+#brewery:before{content:"";position:absolute;z-index:1;inset:0 0 0 auto;width:min(66%,980px);background-image:linear-gradient(90deg,#030303 0%,rgba(3,3,3,.78) 22%,rgba(3,3,3,.18) 68%,rgba(3,3,3,.22) 100%),url('https://images.pexels.com/photos/10333713/pexels-photo-10333713.jpeg?auto=compress&cs=tinysrgb&w=2200');background-size:cover;background-position:center 42%;background-repeat:no-repeat;opacity:.76;filter:brightness(.72) contrast(1.13) saturate(.78);pointer-events:none}
+#brewery .shade{z-index:0;background:linear-gradient(90deg,#030303 0%,rgba(0,0,0,.72) 42%,rgba(0,0,0,.46) 100%)!important}
+#brewery .inner{z-index:2}
+#brewery .inner{z-index:2;max-width:900px}
+#brewery .lead{max-width:54ch}
+.booking-scene{padding-top:clamp(7rem,11vh,10rem);padding-bottom:clamp(4rem,8vh,7rem)}
+.booking-scene .txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:min(900px,100%)}
+.booking-scene h2{display:flex;flex-direction:column;align-items:center;gap:.02em;max-width:none;width:100%;margin:0 auto 2.2rem;text-align:center;font-size:clamp(2.55rem,6.8vw,5.8rem);line-height:1.02;letter-spacing:.025em;white-space:normal}
+.booking-scene h2 span{display:block;text-align:center;white-space:nowrap}
+.booking-form{margin:0 auto;text-align:left;width:min(820px,100%);background:linear-gradient(145deg,rgba(12,9,6,.9),rgba(5,4,3,.86));border-color:rgba(226,173,98,.48)}
+.booking-form .muted-field{color:var(--amber)!important}
+.booking-form .muted-field input,.booking-form .muted-field select{color:#aaa}
+.booking-form .muted-field input::-webkit-datetime-edit{color:#aaa}
+.booking-form .muted-field input::-webkit-calendar-picker-indicator{opacity:.72;filter:grayscale(1)}
+.booking-form select:invalid{color:#aaa}
+.booking-form select option{color:#fff7ec}
+.booking-form select option:first-child{color:#aaa}
+@media(max-width:760px){
+ .site-intro{padding:1.1rem .85rem}
+ .site-intro-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+ .site-intro-item{min-height:125px;padding:1rem .85rem 1.15rem}
+ .site-intro-item span{font-size:.5rem;letter-spacing:.16em;margin-bottom:.75rem}
+ .site-intro-item strong{font-size:clamp(1rem,4.7vw,1.25rem);line-height:1.18}
+ .site-intro-item:after{left:.85rem;bottom:.75rem}
+ #brewery:before{width:100%;opacity:.42;background-position:58% center;background-image:linear-gradient(180deg,rgba(3,3,3,.62),rgba(3,3,3,.86) 78%),url('https://images.pexels.com/photos/10333713/pexels-photo-10333713.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+ #brewery .inner{padding-top:5.5rem}
+ #brewery .lead{max-width:34ch}
+ .booking-scene{padding:6.5rem .9rem 3.5rem}
+ .booking-scene .txt{width:100%;padding:0;}
+ .booking-scene h2{font-size:clamp(2.15rem,9vw,3.55rem);line-height:1.08;gap:.08em;margin-bottom:1.45rem;max-width:100%}
+ .booking-form{width:100%;padding:1rem .85rem}
+ .booking-fields{grid-template-columns:1fr;gap:.85rem}
+ .booking-form label{font-size:.62rem;letter-spacing:.12em}
+ .booking-form input,.booking-form select,.booking-form textarea{min-height:48px;font-size:16px}
+ .booking-form .btn-book{margin-top:1.1rem}
+}
+@media(min-width:761px) and (max-width:1050px){.site-intro-item{padding:1.2rem 1rem}.site-intro-item strong{font-size:1.2rem}}
+
+
+/* Brown Paulaner interstitial: clean full-screen field, no photo and no decorative stripes. */
+#page-transition{position:fixed;inset:0;z-index:95;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;visibility:hidden;opacity:0;background:linear-gradient(115deg,#100a06 0%,#2b1a0e 48%,#120b06 100%);transition:opacity .62s cubic-bezier(.22,.7,.18,1),visibility .62s}
+#page-transition:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(174,112,54,.2),transparent 58%),linear-gradient(90deg,rgba(0,0,0,.12),transparent 50%,rgba(0,0,0,.16));}
+#page-transition:after{content:none}
+#page-transition.active{visibility:visible;opacity:1}
+.transition-brand{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;transform:translateY(13px) scale(.97);opacity:0;transition:transform .72s cubic-bezier(.2,.8,.2,1),opacity .55s ease}
+#page-transition.active .transition-brand{transform:translateY(0) scale(1);opacity:1}
+.transition-brand strong{font:400 clamp(2.5rem,8.5vw,6.2rem)/1 var(--serif);letter-spacing:.3em;padding-left:.3em;color:#f8e9d3;text-shadow:0 5px 35px rgba(0,0,0,.55)}
+@media(max-width:760px){.transition-brand{padding:1.2rem}.transition-brand strong{font-size:clamp(2rem,10vw,3.6rem);letter-spacing:.2em;padding-left:.2em}}
+@media(prefers-reduced-motion:reduce){#page-transition{display:none!important}}
+
+
+/* FINAL POLISH: wheat branches on the sides, floating embers behind the intro strip,
+   and a clear cinematic seam between full-bleed photo sections. */
+.site-intro{position:relative;z-index:31;isolation:isolate}
+.site-intro-inner{position:relative;z-index:1}
+/* The ember canvas stays above the photo scenes but is occluded by the opaque intro strip.
+   Particles therefore disappear beneath the strip and reappear as they rise past it. */
+.embers{z-index:29}
+.grain{z-index:30}
+
+/* Remove the old centered wheat image. Keep the middle of the brewery scene clean and black. */
+#brewery{position:relative;isolation:isolate;background:#030303!important;overflow:hidden}
+#brewery>.bg{opacity:0!important}
+#brewery .shade{z-index:0!important;background:linear-gradient(90deg,#030303 0%,rgba(0,0,0,.94) 27%,rgba(0,0,0,.88) 73%,#030303 100%)!important}
+#brewery:before,#brewery:after{content:"";position:absolute;z-index:1;top:0;bottom:0;pointer-events:none;background-image:url('https://images.pexels.com/photos/10333713/pexels-photo-10333713.jpeg?auto=compress&cs=tinysrgb&w=2200');background-repeat:no-repeat;background-size:auto 112%;background-position:left bottom;filter:brightness(.78) contrast(1.16) saturate(.78);}
+/* Two substantial upright sheaves rise from the lower left and right edges, mirrored in scale and height. */
+#brewery:before{left:-5%;width:48%;opacity:.62;mask-image:linear-gradient(90deg,#000 0%,#000 58%,transparent 100%);}
+#brewery:after{right:-5%;width:48%;opacity:.62;transform:scaleX(-1);mask-image:linear-gradient(270deg,#000 0%,#000 58%,transparent 100%);}
+#brewery .inner{position:relative;z-index:2;}
+
+/* Subtle gold hairline and dark feathered edge separate one food photograph from the next. */
+.sec:not(#brewery){border-top:1px solid rgba(226,173,98,.18);border-bottom:1px solid rgba(0,0,0,.85);box-shadow:inset 0 22px 34px -30px rgba(0,0,0,.98),inset 0 -26px 36px -32px rgba(0,0,0,.98)}
+.sec:not(#brewery):before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;width:100%;height:1px;pointer-events:none;background:rgba(226,173,98,.42);box-shadow:0 0 14px rgba(226,173,98,.18)}
+@media(max-width:760px){
+ #brewery:before{left:-15%;width:57%;background-size:auto 88%;background-position:left bottom;opacity:.48;mask-image:linear-gradient(90deg,#000 0%,#000 54%,transparent 100%)}
+ #brewery:after{right:-15%;width:57%;background-size:auto 88%;background-position:left bottom;opacity:.48;transform:scaleX(-1);mask-image:linear-gradient(270deg,#000 0%,#000 54%,transparent 100%)}
+ #brewery .shade{background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.94) 36%,rgba(0,0,0,.94) 64%,rgba(0,0,0,.5))!important}
+}
+
+
+/* Final corrections: truly black transition overlay and clearly visible full-width section seams. */
+#page-transition{background:#000!important;opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease;z-index:9999;isolation:isolate}
+#page-transition:before,#page-transition:after{content:none!important;display:none!important}
+#page-transition.active{opacity:1;visibility:visible}
+#page-transition .transition-brand{gap:0}
+#page-transition .transition-progress{display:none!important}
+.section-seam{display:block;width:100%;height:2px;min-height:2px;margin:0;padding:0;background:#d9a45b;box-shadow:0 0 14px rgba(217,164,91,.34);opacity:1}
+@media(max-width:760px){#page-transition{background:#000!important}.section-seam{height:2px;min-height:2px}}
 </style>
 </head>
 <body>
+<div id="page-transition" aria-hidden="true"><div class="transition-brand"><strong>PAULANER</strong><span class="transition-progress"></span></div></div>
 <div id="pre"><div class="l">PAULANER</div><div class="bar"><i></i></div><div class="p"><span id="pct">0</span> %</div></div>
-<header><a class="logo" href="#s1" data-go="#s1">PAULANER</a><button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button></header>
-<nav id="site-nav" aria-label="Основная навигация"><a href="#s2" data-go="#s2">АТМОСФЕРА</a><a href="#s3" data-go="#s3">ПИВОВАРЕНИЕ</a><a href="#s4" data-go="#s4">КУХНЯ</a><a href="#s5" data-go="#s5">МОМЕНТЫ</a><a href="#menu" data-go="#menu">МЕНЮ</a><a href="#about" data-go="#about">О НАС</a><a href="#s6" data-go="#s6">БРОНЬ</a></nav>
+<header>
+<div class="header-left"><a class="logo" href="#s1" data-go="#s1">PAULANER</a>
+<div class="header-nav"><a href="#about">РЕСТОРАН</a><a href="#delivery">ДОСТАВКА</a><a href="#menu">МЕНЮ</a><a href="#contact">КОНТАКТЫ</a></div></div>
+<div class="header-meta"><a class="header-contact" href="tel:+79528482909"><strong>+7 (952) 848-29-09</strong>ЕЖЕДНЕВНО · 09:00–23:00</a><button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button></div>
+</header>
+<nav id="site-nav" aria-label="Основная навигация"><a href="#about" data-go="#about">РЕСТОРАН</a><a href="#delivery" data-go="#delivery">ДОСТАВКА</a><a href="#menu" data-go="#menu">МЕНЮ</a><a href="#banquets" data-go="#banquets">БАНКЕТЫ</a><a href="#brewery" data-go="#brewery">ПИВОВАРНЯ</a><a href="#bakery" data-go="#bakery">ПЕКАРНЯ</a><a href="#hotel" data-go="#hotel">ОТЕЛЬ</a><a href="#contact" data-go="#contact">КОНТАКТЫ</a><a href="#s6" data-go="#s6">ЗАБРОНИРОВАТЬ СТОЛ</a></nav>
 <div class="grain"></div>
 
 <main id="main">
-<section class="scene" id="s1"><img class="bg" src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=2400&q=88" alt="Бокал золотистого пива в тёплом свете" style="object-position:72% 50%"><div class="shade"></div>
-<div class="txt"><h1>Paulaner</h1><p class="sub">Один вечер. Одна история.</p></div>
-<div class="scroll"><span>Листайте</span><b></b></div></section>
+<section class="scene" id="s1"><img class="bg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2400&q=88" alt="Атмосфера ресторана Paulaner" style="object-position:72% 50%"><div class="shade"></div>
+<div class="txt hero-copy"><p class="hero-kicker">РЕСТОРАН · ПИВОВАРНЯ · БАВАРСКИЕ ТРАДИЦИИ</p><h1>Paulaner</h1><p class="sub">Ресторан-пивоварня на берегу Лебединого озера</p></div>
+<div class="scroll"><span>Листайте</span><b></b></div></section><div class="section-seam" aria-hidden="true"></div>
 
-<section class="scene" id="s2"><img class="bg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2400&q=88" alt="Тёплый интерьер баварского ресторана"><div class="shade"></div>
-<div class="txt"><h2>Атмосфера Баварии</h2><div class="rule"></div></div></section>
+<section class="site-intro" aria-label="Направления Paulaner"><div class="site-intro-inner">
+<a class="site-intro-item" href="#about"><span>01 / РЕСТОРАН</span><strong>Баварское гостеприимство</strong></a>
+<a class="site-intro-item" href="#delivery"><span>02 / ДОСТАВКА</span><strong>Paulaner у вас дома</strong></a>
+<a class="site-intro-item" href="#banquets"><span>03 / СОБЫТИЯ</span><strong>Банкеты до 180 гостей</strong></a>
+<a class="site-intro-item" href="#brewery"><span>04 / ПРОИЗВОДСТВО</span><strong>Собственная пивоварня</strong></a>
+</div></section>
 
-<section class="scene" id="s3"><img class="bg" src="https://images.unsplash.com/photo-1445140463371-d8036feedc2f?auto=format&fit=crop&w=2400&q=88" alt="Пивоваренное производство и процесс создания пива"><div class="shade"></div>
-<div class="txt"><h2>Искусство пивоварения</h2><div class="rule"></div></div></section>
 
-<section class="scene" id="s4"><img class="bg" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2400&q=88" alt="Традиционное блюдо баварской кухни"><div class="shade"></div>
-<div class="txt"><h2>Вкус традиции</h2><div class="rule"></div></div></section>
 
-<section class="scene" id="s5"><img class="bg" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=2400&q=88" alt="Друзья за общим столом в ресторане"><div class="shade"></div>
-<div class="txt"><h2>Моменты, которые объединяют</h2><div class="rule"></div></div></section>
+
+
+
+
+
+
+
+
+
+<section class="sec feature-sec" id="delivery"><img class="bg" src="https://images.unsplash.com/photo-1576867757603-05b134ebc379?auto=format&fit=crop&w=2200&q=85" alt="Блюда ресторана для доставки"><div class="shade dim"></div><div class="inner"><p class="eyebrow rv">PAULANER У ВАС ДОМА</p><h2 class="rv">Доставка</h2><div class="rule rv"></div><p class="lead rv">Любимые блюда Paulaner можно заказать домой или в офис. На сайте ресторана представлены категории: пицца и фокачча, бургеры, салаты, колбаски, закуски, паста, супы, горячие блюда и десерты</p></div></section>
 
 <section class="sec" id="menu"><img class="bg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2400&q=88" alt="Сервировка стола в ресторане"><div class="shade dim"></div>
 <div class="inner"><p class="eyebrow rv">ИЗ НАШЕЙ КУХНИ</p><h2 class="rv">Меню</h2><div class="rule rv"></div>
-<div class="menu-grid">
-<div class="cat rv"><h3>Закуски</h3>
-<div class="dish"><b>Обатцда с брецелем</b><em>Сырный крем из камамбера, лук, паприка</em><span>9,50</span></div>
-<div class="dish"><b>Пара белых колбасок</b><em>Сладкая горчица, брецель</em><span>11,90</span></div>
-<div class="dish"><b>Мюнхенский колбасный салат</b><em>Лук, огурцы, уксусная заправка</em><span>13,50</span></div></div>
-<div class="cat rv"><h3>Основные блюда</h3>
-<div class="dish"><b>Свиная рулька</b><em>Булочные кнедли, соус на тёмном пиве, капустный салат</em><span>21,90</span></div>
-<div class="dish"><b>Свиное жаркое</b><em>Хрустящая корочка, картофельные кнедли, красная капуста</em><span>19,50</span></div>
-<div class="dish"><b>Венский шницель</b><em>Телятина, картофельно-огуречный салат, брусника</em><span>24,50</span></div></div>
-<div class="cat rv"><h3>Пиво и десерты</h3>
-<div class="dish"><b>Мюнхенское светлое</b><em>Свежее из бочки · 0,5 л</em><span>5,60</span></div>
-<div class="dish"><b>Пшеничное нефильтрованное</b><em>Неосветлённое · 0,5 л</em><span>5,90</span></div>
-<div class="dish"><b>Сальватор Доппельбок</b><em>Крепкое, солодовое · 0,5 л</em><span>6,40</span></div>
-<div class="dish"><b>Кайзершмарн</b><em>Сахарная пудра, тушёные сливы</em><span>11,50</span></div></div>
-</div><p class="note rv">Все цены в евро, включая НДС · Блюда дня меняются ежедневно</p></div></section>
+
+<div class="menu-grid menu-cards">
+<article class="dish-card rv"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" alt="Ассорти мясных блюд"></div><div class="dish-card-body"><span class="dish-kicker">БАВАРСКАЯ КЛАССИКА</span><h3>Шлахтплатте</h3><p>Большое мясное ассорти для общего стола</p><strong>12 500 ₽</strong></div></article>
+<article class="dish-card rv"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1000&q=85" alt="Ассорти колбас"></div><div class="dish-card-body"><span class="dish-kicker">К СВЕЖЕМУ ПИВУ</span><h3>Ассорти колбас</h3><p>Колбасное ассорти в баварском стиле</p><strong>5 290 ₽</strong></div></article>
+<article class="dish-card rv"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=1000&q=85" alt="Морепродукты"></div><div class="dish-card-body"><span class="dish-kicker">ИЗ МОРЯ</span><h3>Сет морепродуктов</h3><p>Большой сет для неспешного ужина</p><strong>5 290 ₽</strong></div></article>
+<article class="dish-card rv"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Бургер"></div><div class="dish-card-body"><span class="dish-kicker">ИЗ ГРИЛЯ</span><h3>Бургер с куриным бедром</h3><p>Сочная горячая позиция меню</p><strong>670 ₽</strong></div></article>
+<article class="dish-card rv"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=85" alt="Пицца"></div><div class="dish-card-body"><span class="dish-kicker">ИЗ ДРОВЯНОЙ ПЕЧИ</span><h3>Пицца с пастрами и лесными грибами</h3><p>Пицца с насыщенным вкусом и ароматом печи</p><strong>990 ₽</strong></div></article>
+<article class="dish-card rv"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85" alt="Яблочный десерт"></div><div class="dish-card-body"><span class="dish-kicker">БАВАРСКИЙ ДЕСЕРТ</span><h3>Яблочный штрудель</h3><p>Тёплый десерт с яблоками в тонком тесте</p><strong>420 ₽</strong></div></article>
+</div></div></section>
 
 <section class="sec" id="about"><img class="bg" src="https://images.unsplash.com/photo-1731688687548-16c5da917c11?auto=format&fit=crop&w=2400&q=88" alt="Пивоваренное производство"><div class="shade dim"></div>
 <div class="inner"><p class="eyebrow rv">НАША ИСТОРИЯ</p><h2 class="rv">С 1634 года в Мюнхене</h2><div class="rule rv"></div>
-<p class="lead rv">В 1634 году монахи ордена минимов, последователи святого Франциска из Паолы, основали в Мюнхене монастырскую пивоварню. К Великому посту они варили крепкое пиво, из которого родился Сальватор. И сегодня каждое Paulaner варится по баварскому закону о чистоте пива 1516 года и подаётся там, где ему место: за длинным деревянным столом, в самом центре жизни.</p>
+<p class="lead rv">В 1634 году монахи ордена минимов, последователи святого Франциска из Паолы, основали в Мюнхене монастырскую пивоварню. К Великому посту они варили крепкое пиво, из которого родился Сальватор. И сегодня каждое Paulaner варится по баварскому закону о чистоте пива 1516 года и подаётся там, где ему место: за длинным деревянным столом, в самом центре жизни</p>
 <div class="stats rv"><div><span class="num" data-to="1634">0</span><small>Основана</small></div><div><span class="num" data-to="1516">0</span><small>Закон о чистоте пива</small></div><div><span class="num" data-to="4">0</span><small>Вода · Солод · Хмель · Дрожжи</small></div></div></div></section>
+
+<section class="sec feature-sec" id="banquets"><img class="bg" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=2200&q=85" alt="Праздничный банкетный стол"><div class="shade dim"></div><div class="inner"><p class="eyebrow rv">ВАШЕ СОБЫТИЕ В PAULANER</p><h2 class="rv">Банкеты и праздники</h2><div class="rule rv"></div><p class="lead rv">Банкетный зал рассчитан на 180 гостей. День рождения, свадьба, корпоратив или детский праздник — команда ресторана поможет составить индивидуальное меню и организовать программу. Из зала открывается вид на Лебединое озеро</p></div></section><div class="section-seam" aria-hidden="true"></div>
+
+<section class="sec feature-sec" id="brewery"><img class="bg" src="https://images.unsplash.com/photo-1513558161293-csad1c4b8c5?auto=format&fit=crop&w=2200&q=85" alt="Пивоваренное оборудование"><div class="shade dim"></div>
+
+<div class="inner"><p class="eyebrow rv">СОБСТВЕННОЕ ПРОИЗВОДСТВО</p><h2 class="rv">Пивоварня</h2><div class="rule rv"></div><p class="lead rv">В ресторане работает собственная пивоварня. В линейке Paul’s Dorf представлены баварские сорта, включая Helles и Hefe-Weißbier. В основе — артезианская вода, солод, хмель и дрожжи; рецептуры опираются на мюнхенскую пивоваренную традицию</p></div></section>
+
+<section class="sec feature-sec" id="bakery"><img class="bg" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2200&q=85" alt="Свежий хлеб и выпечка"><div class="shade dim"></div><div class="inner"><p class="eyebrow rv">PAUL’S BAKERY</p><h2 class="rv">Собственная пекарня</h2><div class="rule rv"></div><p class="lead rv">Каждый день здесь готовят свежую выпечку из натуральных ингредиентов: хлеб, багеты, булочки, круассаны, маффины и крендели по немецким традициям. Пекарня также открыта к сотрудничеству с заведениями</p></div></section>
+
+<section class="sec feature-sec" id="hotel"><img class="bg" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2200&q=85" alt="Апарт-отель у озера"><div class="shade dim"></div><div class="inner"><p class="eyebrow rv">MULLER BACH</p><h2 class="rv">Апарт-отель у озера</h2><div class="rule rv"></div><p class="lead rv">Рядом с рестораном расположен апарт-отель Muller Bach на 23 номера. Из апартаментов открывается вид на озеро или главную площадь Немецкой деревни</p><a class="btn rv" href="https://mullerbach.ru/" target="_blank" rel="noopener">САЙТ ОТЕЛЯ</a></div></section><div class="section-seam" aria-hidden="true"></div>
 
 <section class="scene booking-scene" id="s6"><img class="bg" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2400&q=88" alt="Атмосферный интерьер ресторана"><div class="shade"></div>
 <div class="txt final-copy">
-  <h2>Ваш вечер начинается здесь</h2>
+  <h2><span>Ваш вечер</span><span>начинается здесь</span></h2>
   <form class="booking-form" id="booking-form">
     <div class="booking-fields">
       <label>Ваше имя<input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+49 ..." required></label>
-      <label>Дата<input name="date" type="date" required></label>
-      <label>Время<input name="time" type="time" required></label>
-      <label>Количество гостей<select name="guests" required><option value="" disabled selected>Выберите</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9+</option></select></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
+      <label class="muted-field">Дата<input name="date" type="date" required></label>
+      <label>Время<select name="time" required>
+        <option value="" disabled selected>Выберите время</option>
+        <option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+        <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+        <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option>
+        <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option>
+        <option>21:00</option><option>21:30</option><option>22:00</option>
+      </select></label>
+      <label class="muted-field">Количество гостей<select name="guests" required><option value="" disabled selected>Выберите</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9+</option></select></label>
       <label class="booking-wide">Пожелания<textarea name="message" rows="2" placeholder="Особые пожелания (необязательно)"></textarea></label>
     </div>
     <button class="btn btn-book" type="submit">Отправить заявку</button>
-    <p class="booking-hint">ОТПРАВКА ЗАЯВКИ НЕ ЯВЛЯЕТСЯ ПОДТВЕРЖДЕНИЕМ БРОНИ. МЫ СВЯЖЕМСЯ С ВАМИ ДЛЯ ПОДТВЕРЖДЕНИЯ.</p>
+    <p class="booking-hint">ОТПРАВКА ЗАЯВКИ НЕ ЯВЛЯЕТСЯ ПОДТВЕРЖДЕНИЕМ БРОНИ. МЫ СВЯЖЕМСЯ С ВАМИ ДЛЯ ПОДТВЕРЖДЕНИЯ</p>
     <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
   </form>
-</div></section>
+</div></section><div class="section-seam" aria-hidden="true"></div>
 </main>
 <footer class="foot" id="contact"><div class="rule"></div><div class="fg">
-<div><h4>Часы работы</h4><p>Ежедневно 11:00 – 24:00</p><p>Кухня до 22:30</p></div>
-<div><h4>Адрес</h4><p>Мюнхен · Бавария</p><p>Германия</p></div>
-<div><h4>Контакты</h4><p>+49 89 000 000 00</p><p>tisch@paulaner-demo.de</p></div></div>
-<p class="copy">© 2026 Paulaner Wirtshaus · Демо-контент</p></footer>
+<div><h4>Часы работы</h4><p>Ежедневно</p><p>09:00 – 23:00</p></div>
+<div><h4>Адрес</h4><p>Краснодар</p><p>ЖК «Немецкая деревня»</p><p>ул. Баварская, 8</p></div>
+<div><h4>Контакты</h4><p><a href="tel:+79528482909">+7 (952) 848-29-09</a></p><p><a href="mailto:info@paulaner-krd.ru">info@paulaner-krd.ru</a></p></div></div>
+<p class="copy">© 2026 PAULANER · КРАСНОДАР</p></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -418,12 +657,36 @@ function setMenu(open){
 }
 burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault(); setMenu(false);
-  const t=document.querySelector(a.dataset.go); if(!t) return; if(!lenis){t.scrollIntoView({behavior:reduce?'auto':'smooth'});return;}
-  if(t.classList.contains('sec')){lenis.scrollTo(t,{duration:2});return}
+function scrollToSection(t){
+  if(!t) return;
+  if(!lenis){t.scrollIntoView({behavior:reduce?'auto':'smooth'});return;}
+  if(t.classList.contains('sec') || t.id==='contact'){lenis.scrollTo(t,{duration:.82});return;}
   const st=ScrollTrigger.getAll().find(s=>s.trigger===t);
-  lenis.scrollTo(st? st.start + (t.id==='s6'? (st.end-st.start)*.6:(st.end-st.start)*.35):0,{duration:2});
+  lenis.scrollTo(st? st.start + (t.id==='s6'? (st.end-st.start)*.6:(st.end-st.start)*.35):0,{duration:.82});
+}
+const transitionLayer=document.getElementById('page-transition');
+let transitionBusy=false;
+function navigateWithTransition(target){
+  const t=document.querySelector(target); if(!t) return;
+  setMenu(false);
+  if(reduce){scrollToSection(t);return;}
+  if(transitionBusy) return;
+  transitionBusy=true;
+  transitionLayer.classList.add('active');
+  /* Keep the opaque restaurant interstitial over the page for the entire scroll. */
+  window.setTimeout(()=>{
+    scrollToSection(t);
+    window.setTimeout(()=>{
+      transitionLayer.classList.remove('active');
+      window.setTimeout(()=>{transitionBusy=false;},260);
+    },880);
+  },180);
+}
+document.querySelectorAll('a[href^="#"],a[data-go]').forEach(a=>a.addEventListener('click',e=>{
+  const target=a.dataset.go || a.getAttribute('href');
+  if(!target || target==='#') return;
+  e.preventDefault();
+  navigateWithTransition(target);
 }));
 
 /* Reservation form: opens the visitor's email app with the request prefilled.
@@ -434,12 +697,12 @@ if(bookingForm){
     e.preventDefault();
     if(!bookingForm.reportValidity()) return;
     const fd = new FormData(bookingForm);
-    const subject = encodeURIComponent('Заявка на бронирование столика Paulaner');
+    const subject = encodeURIComponent('Заявка на бронирование столика Paulaner Краснодар');
     const body = encodeURIComponent(
       `Имя: ${fd.get('name')}\\nТелефон: ${fd.get('phone')}\\nДата: ${fd.get('date')}\\nВремя: ${fd.get('time')}\\nГостей: ${fd.get('guests')}\\nПожелания: ${fd.get('message') || '—'}`
     );
     $('#booking-status').textContent = 'ОТКРЫВАЕМ ПОЧТОВУЮ ПРОГРАММУ ДЛЯ ОТПРАВКИ ЗАЯВКИ.';
-    window.location.href = `mailto:tisch@paulaner-demo.de?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@paulaner-krd.ru?subject=${subject}&body=${body}`;
   });
 }
 
