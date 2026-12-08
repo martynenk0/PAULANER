@@ -6,7 +6,7 @@
 <meta name="description" content="Баварская традиция, искусство пивоварения, кухня и атмосфера Paulaner. Откройте для себя вечер, который хочется повторить.">
 <meta name="theme-color" content="#0a0705">
 <meta name="claude:search" content="Кинематографичный одностраничный сайт пивного ресторана Paulaner: камера управляется скроллом, шесть сцен, тёмная янтарная стилистика, центрированные заголовки, меню, история компании и кнопка бронирования. Похож на рекламный ролик.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0705;--ink:#f3e9dc;--amber:#d9a45b;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -162,8 +162,8 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
  .booking-wide{grid-column:auto}
  .booking-form input,.booking-form select,.booking-form textarea{font-size:16px;padding:.9rem .8rem}
  .booking-hint{font-size:.55rem;letter-spacing:.035em}
- .scene{height:auto;min-height:78svh;padding:6.5rem 1.1rem 5.2rem}
- #s1.scene{min-height:92svh}
+ .scene{height:100svh;min-height:600px;padding:6.5rem 1.1rem 5.2rem}
+ #s1.scene{height:100svh;min-height:100svh}
  .bg{inset:-5%;width:110%;height:110%;object-position:center}
  .txt{width:100%;padding:0 .25rem}
  h1{font-size:clamp(3.1rem,15vw,6rem);line-height:1.04;letter-spacing:.07em;padding-left:.07em;overflow-wrap:anywhere}
@@ -293,8 +293,15 @@ gsap.registerPlugin(ScrollTrigger);
 /* Фотографии сцен заданы непосредственно в HTML.
    Для замены достаточно изменить src у соответствующего .bg. */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Prevent pinch/gesture zoom on touch devices (viewport meta is the primary guard). */
+['gesturestart','gesturechange','gestureend'].forEach(type=>{
+  document.addEventListener(type,e=>e.preventDefault(),{passive:false});
+});
+document.addEventListener('touchmove',e=>{
+  if(e.touches && e.touches.length>1) e.preventDefault();
+},{passive:false});
 const mobile = innerWidth < 700;
-const K = mobile ? 0.22 : 0.82;               // Amplitude der Kamera (mobil weicher)
+const K = 0.82;                               // Единая амплитуда камеры на телефоне и компьютере
 const $ = s => document.querySelector(s);
 let lenis;
 
@@ -314,7 +321,16 @@ function initScenes(){
     const last = id==='s6', first = id==='s1';
     gsap.set(bg,CAM[id].from);
     if(reduce){ gsap.set(bg,{clearProps:'all'}); return; }
-    const tl = gsap.timeline({scrollTrigger:{trigger:sc,start:mobile?'top bottom':'top top',end:mobile?'bottom top':'+=100%',pin:!mobile,scrub:mobile?.45:.7,anticipatePin:1}});
+    const mobileBooking = mobile && last;
+    const tl = gsap.timeline({scrollTrigger:{
+      trigger:sc,
+      start:mobileBooking?'top bottom':'top top',
+      end:mobileBooking?'bottom top':'+=100%',
+      pin:!mobileBooking,
+      scrub:.7,
+      anticipatePin:1,
+      invalidateOnRefresh:true
+    }});
     tl.to(bg,{...CAM[id].to,ease:'none',duration:1},0);
     if(!first) tl.fromTo(tx,{opacity:0,y:40*K,scale:.96},{opacity:1,y:0,scale:1,duration:.25,ease:'power2.out'},0.05);
     if(!last) tl.to(tx,{opacity:0,y:-40*K,scale:1.04,duration:.2,ease:'power1.in'},.8);
