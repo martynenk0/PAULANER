@@ -164,7 +164,7 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
  .booking-hint{font-size:.55rem;letter-spacing:.035em}
  .scene{height:100svh;min-height:600px;padding:6.5rem 1.1rem 5.2rem}
  #s1.scene{height:100svh;min-height:100svh}
- .bg{inset:-5%;width:110%;height:110%;object-position:center}
+ .bg{inset:-3%;width:106%;height:106%;object-position:center;transform:translate3d(0,0,0)}
  .txt{width:100%;padding:0 .25rem}
  h1{font-size:clamp(3.1rem,15vw,6rem);line-height:1.04;letter-spacing:.07em;padding-left:.07em;overflow-wrap:anywhere}
  h2{font-size:clamp(2.15rem,9.3vw,3.7rem);line-height:1.12;letter-spacing:.015em;max-width:13ch}
@@ -290,6 +290,7 @@ nav a:hover:before,nav a:focus-visible:before{width:72%}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ignoreMobileResize:true});
 /* Фотографии сцен заданы непосредственно в HTML.
    Для замены достаточно изменить src у соответствующего .bg. */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -300,41 +301,79 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.addEventListener('touchmove',e=>{
   if(e.touches && e.touches.length>1) e.preventDefault();
 },{passive:false});
-const mobile = innerWidth < 700;
-const K = 0.82;                               // Единая амплитуда камеры на телефоне и компьютере
+const mobile = matchMedia('(max-width: 760px)').matches;
+const K = mobile ? 0.48 : 0.82;
 const $ = s => document.querySelector(s);
 let lenis;
 
-/* Kamerafahrten pro Szene: from -> to (Skalierung, x%, y%) */
+/* Desktop: cinematic pinned scenes. Mobile: native scroll + lightweight
+   per-scene camera moves. Avoiding pinning on touch layouts prevents jumps,
+   blank gaps and ScrollTrigger/viewport-height conflicts on iOS/Android. */
 const CAM = {
-  s1:{from:{scale:1,xPercent:0,yPercent:0},to:{scale:1+.28*K,xPercent:-3*K,yPercent:2*K}},        // Zoom-in
-  s2:{from:{scale:1.2,xPercent:-3*K,yPercent:7*K},to:{scale:1.2,xPercent:3*K,yPercent:-7*K}},    // Pan nach oben, diagonal
-  s3:{from:{scale:1+.4*K,xPercent:0,yPercent:0},to:{scale:1,xPercent:0,yPercent:0}},              // Zoom-out
-  s4:{from:{scale:1.2,xPercent:0,yPercent:-8*K},to:{scale:1.2,xPercent:0,yPercent:8*K}},         // Pan von oben nach unten
-  s5:{from:{scale:1.25,xPercent:-8*K,yPercent:0},to:{scale:1.25,xPercent:8*K,yPercent:0}},       // links -> rechts
-  s6:{from:{scale:1+.35*K,xPercent:0,yPercent:-3*K},to:{scale:1,xPercent:0,yPercent:0}}            // Weitwinkel-Rückzug
+  s1:{from:{scale:1,xPercent:0,yPercent:0},to:{scale:1+.28*K,xPercent:-3*K,yPercent:2*K}},
+  s2:{from:{scale:1.2,xPercent:-3*K,yPercent:7*K},to:{scale:1.2,xPercent:3*K,yPercent:-7*K}},
+  s3:{from:{scale:1+.4*K,xPercent:0,yPercent:0},to:{scale:1,xPercent:0,yPercent:0}},
+  s4:{from:{scale:1.2,xPercent:0,yPercent:-8*K},to:{scale:1.2,xPercent:0,yPercent:8*K}},
+  s5:{from:{scale:1.25,xPercent:-8*K,yPercent:0},to:{scale:1.25,xPercent:8*K,yPercent:0}},
+  s6:{from:{scale:1+.35*K,xPercent:0,yPercent:-3*K},to:{scale:1,xPercent:0,yPercent:0}}
 };
 
 function initScenes(){
-  Object.keys(CAM).forEach((id,i)=>{
-    const sc = document.getElementById(id), bg = sc.querySelector('.bg'), tx = sc.querySelector('.txt');
-    const last = id==='s6', first = id==='s1';
+  Object.keys(CAM).forEach(id=>{
+    const sc=document.getElementById(id);
+    if(!sc) return;
+    const bg=sc.querySelector('.bg'), tx=sc.querySelector('.txt');
+    const first=id==='s1';
+
+    if(reduce){
+      gsap.set(bg,{clearProps:'transform'});
+      gsap.set(tx,{clearProps:'opacity,transform'});
+      return;
+    }
+
+    if(mobile){
+      const mobileMoves = {
+        s1:{from:{scale:1.04,xPercent:0,yPercent:0},to:{scale:1.13,xPercent:-1.5,yPercent:1}},
+        s2:{from:{scale:1.10,xPercent:-2,yPercent:2},to:{scale:1.10,xPercent:2,yPercent:-2}},
+        s3:{from:{scale:1.15,xPercent:0,yPercent:0},to:{scale:1.04,xPercent:0,yPercent:0}},
+        s4:{from:{scale:1.10,xPercent:0,yPercent:-2.5},to:{scale:1.10,xPercent:0,yPercent:2.5}},
+        s5:{from:{scale:1.12,xPercent:-2.5,yPercent:0},to:{scale:1.12,xPercent:2.5,yPercent:0}},
+        s6:{from:{scale:1.08,xPercent:0,yPercent:-1.5},to:{scale:1.02,xPercent:0,yPercent:0}}
+      };
+      const move=mobileMoves[id];
+      gsap.fromTo(bg,move.from,{
+        ...move.to,ease:'none',
+        scrollTrigger:{
+          trigger:sc,start:'top bottom',end:'bottom top',
+          scrub:.45,invalidateOnRefresh:true
+        }
+      });
+      if(!first){
+        gsap.fromTo(tx,{opacity:0,y:22},{
+          opacity:1,y:0,ease:'power1.out',
+          scrollTrigger:{
+            trigger:sc,start:'top 78%',end:'top 42%',
+            scrub:.35,invalidateOnRefresh:true
+          }
+        });
+      }
+      if(first){
+        gsap.to('.scroll',{opacity:0,ease:'none',scrollTrigger:{
+          trigger:sc,start:'top top',end:'+=35%',scrub:true
+        }});
+      }
+      return;
+    }
+
     gsap.set(bg,CAM[id].from);
-    if(reduce){ gsap.set(bg,{clearProps:'all'}); return; }
-    const mobileBooking = mobile && last;
-    const tl = gsap.timeline({scrollTrigger:{
-      trigger:sc,
-      start:mobileBooking?'top bottom':'top top',
-      end:mobileBooking?'bottom top':'+=100%',
-      pin:!mobileBooking,
-      scrub:.7,
-      anticipatePin:1,
-      invalidateOnRefresh:true
+    const tl=gsap.timeline({scrollTrigger:{
+      trigger:sc,start:'top top',end:'+=100%',
+      pin:true,scrub:.7,anticipatePin:1,invalidateOnRefresh:true
     }});
     tl.to(bg,{...CAM[id].to,ease:'none',duration:1},0);
-    if(!first) tl.fromTo(tx,{opacity:0,y:40*K,scale:.96},{opacity:1,y:0,scale:1,duration:.25,ease:'power2.out'},0.05);
-    if(!last) tl.to(tx,{opacity:0,y:-40*K,scale:1.04,duration:.2,ease:'power1.in'},.8);
-    if(first){ tl.to('.scroll',{opacity:0,duration:.1},0); }
+    if(!first) tl.fromTo(tx,{opacity:0,y:40*K,scale:.96},{opacity:1,y:0,scale:1,duration:.25,ease:'power2.out'},.05);
+    if(id!=='s6') tl.to(tx,{opacity:0,y:-40*K,scale:1.04,duration:.2,ease:'power1.in'},.8);
+    if(first) tl.to('.scroll',{opacity:0,duration:.1},0);
   });
 }
 
@@ -356,17 +395,16 @@ function embers(){
     g.addColorStop(0,`rgba(255,196,110,${al})`);g.addColorStop(1,'rgba(255,160,60,0)');x.fillStyle=g;x.beginPath();x.arc(p.x*w,p.y*h,R,0,6.283);x.fill();});});
 }
 function intro(){
-  if(!reduce){
-    lenis = new Lenis({lerp:.095,smoothWheel:true,syncTouch:false,wheelMultiplier:.9,touchMultiplier:1.05});
+  if(!reduce && !mobile){
+    lenis = new Lenis({lerp:.095,smoothWheel:true,syncTouch:false,wheelMultiplier:.9});
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(t=>lenis.raf(t*1000));
-    gsap.ticker.lagSmoothing(0);
   }
   initScenes(); extras();
   if(!reduce){
     gsap.from('#s1 h1',{opacity:0,y:30,letterSpacing:'.3em',duration:2.2,ease:'power3.out',delay:.2});
     gsap.from('#s1 .sub,#s1 .scroll',{opacity:0,duration:1.6,delay:1.2});
-    gsap.fromTo('#s1 .bg',{scale:1.15},{scale:1,duration:3,ease:'power2.out',immediateRender:false,delay:0,onComplete:()=>ScrollTrigger.refresh()});
+    if(!mobile) gsap.fromTo('#s1 .bg',{scale:1.15},{scale:1,duration:3,ease:'power2.out',immediateRender:false,delay:0,onComplete:()=>ScrollTrigger.refresh()});
   }
   ScrollTrigger.refresh();
 }
