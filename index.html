@@ -428,6 +428,44 @@ header{background:linear-gradient(180deg,rgba(8,6,4,.86),rgba(8,6,4,.42));backdr
 #page-transition .transition-progress{display:none!important}
 .section-seam{display:block;width:100%;height:2px;min-height:2px;margin:0;padding:0;background:#d9a45b;box-shadow:0 0 14px rgba(217,164,91,.34);opacity:1}
 @media(max-width:760px){#page-transition{background:#000!important}.section-seam{height:2px;min-height:2px}}
+
+
+/* MOBILE REFINEMENT: compact hero, one centered wheat sheaf, balanced booking, uniform seams. */
+@media (max-width:760px){
+  #s1 .hero-copy{width:100%;padding:0 .45rem;}
+  #s1 h1{font-size:clamp(2.15rem,11.2vw,4.1rem)!important;line-height:1!important;letter-spacing:.015em!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;padding:0!important;margin:0 auto;max-width:100%;}
+
+  /* One large upright sheaf centered at the bottom of the brewery scene. */
+  #brewery:before{left:50%!important;right:auto!important;top:auto!important;bottom:-2%!important;width:100%!important;height:78%!important;transform:translateX(-50%)!important;background-size:auto 100%!important;background-position:center bottom!important;background-repeat:no-repeat!important;opacity:.72!important;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.2) 12%,#000 38%,#000 100%)!important;}
+  #brewery:after{display:none!important;content:none!important;}
+  #brewery .shade{background:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.76) 42%,rgba(0,0,0,.34) 100%)!important;}
+  #brewery .inner{z-index:2;padding:4.7rem .2rem 13rem!important;}
+  #brewery .lead{max-width:34ch;}
+
+  .booking-scene{min-height:100svh;padding:6rem .8rem 2.4rem!important;}
+  .booking-scene .txt{width:100%;max-width:100%;padding:0!important;}
+  .booking-scene h2{width:100%;font-size:clamp(1.7rem,7.3vw,2.55rem)!important;line-height:1.12!important;letter-spacing:.005em!important;gap:.1em!important;margin:0 auto 1.15rem!important;max-width:100%!important;}
+  .booking-scene h2 span{white-space:nowrap!important;max-width:100%;}
+  .booking-form{box-sizing:border-box;width:100%;max-width:100%;padding:.85rem .75rem!important;}
+  .booking-fields{grid-template-columns:minmax(0,1fr)!important;gap:.72rem!important;}
+  .booking-form label{font-size:.58rem!important;letter-spacing:.1em!important;}
+  .booking-form input,.booking-form select,.booking-form textarea{box-sizing:border-box;width:100%;min-width:0;padding:.78rem .7rem!important;min-height:45px!important;}
+  .booking-form textarea{min-height:66px!important;}
+  .booking-form .btn-book{display:block!important;width:min(100%,19rem)!important;max-width:100%;margin:1rem auto 0!important;padding:.95rem 1rem!important;white-space:normal;}
+  .booking-hint{font-size:.49rem!important;line-height:1.65!important;letter-spacing:.025em!important;}
+
+  /* Every visible slide seam uses the same fixed 2px thickness. */
+  .section-seam{height:2px!important;min-height:2px!important;border:0!important;}
+  .sec:not(#brewery):before{height:2px!important;}
+}
+
+/* Opaque interstitial must cover the entire visual viewport while the page moves underneath. */
+#page-transition{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;z-index:2147483647!important;pointer-events:auto!important;background:#000!important;opacity:0;visibility:hidden;overflow:hidden!important;transform:translateZ(0);backface-visibility:hidden;transition:opacity .2s ease,visibility .2s ease!important;}
+#page-transition:before,#page-transition:after{display:none!important;content:none!important;}
+#page-transition.active{opacity:1!important;visibility:visible!important;}
+#page-transition .transition-brand{opacity:0;transition:opacity .16s ease!important;}
+#page-transition.active .transition-brand{opacity:1!important;}
+
 </style>
 </head>
 <body>
@@ -673,14 +711,14 @@ function navigateWithTransition(target){
   if(transitionBusy) return;
   transitionBusy=true;
   transitionLayer.classList.add('active');
-  /* Keep the opaque restaurant interstitial over the page for the entire scroll. */
+  /* The solid-black layer stays above the full visual viewport for the complete scroll. */
   window.setTimeout(()=>{
     scrollToSection(t);
     window.setTimeout(()=>{
       transitionLayer.classList.remove('active');
-      window.setTimeout(()=>{transitionBusy=false;},260);
-    },880);
-  },180);
+      window.setTimeout(()=>{transitionBusy=false;},220);
+    },1100);
+  },160);
 }
 document.querySelectorAll('a[href^="#"],a[data-go]').forEach(a=>a.addEventListener('click',e=>{
   const target=a.dataset.go || a.getAttribute('href');
