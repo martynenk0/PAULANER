@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>PAULANER — Один вечер. Одна история.</title>
+<meta name="description" content="Баварская традиция, искусство пивоварения, кухня и атмосфера Paulaner. Откройте для себя вечер, который хочется повторить.">
+<meta name="theme-color" content="#0a0705">
+<meta name="claude:search" content="Кинематографичный одностраничный сайт пивного ресторана Paulaner: камера управляется скроллом, шесть сцен, тёмная янтарная стилистика, центрированные заголовки, меню, история компании и кнопка бронирования. Похож на рекламный ролик.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0705;--ink:#f3e9dc;--amber:#d9a45b;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);text-align:center;overflow-x:hidden}
+.scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#000}
+.bg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;object-position:center;will-change:transform;filter:saturate(1.04) contrast(1.06) brightness(.76);transform:translateZ(0)}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(10,7,5,.18) 0%,rgba(10,7,5,.62) 100%),linear-gradient(to bottom,#0a0705 0%,transparent 24%,transparent 76%,#0a0705 100%)}
+.txt{position:relative;z-index:2;padding:0 6vw;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform,opacity}
+.eyebrow{font-size:clamp(.62rem,1.2vw,.78rem);letter-spacing:.5em;color:var(--amber);margin-bottom:2rem;padding-left:.5em}
+h1,h2{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:.06em;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+h1{font-size:clamp(3.2rem,15vw,13rem);letter-spacing:.12em;padding-left:.12em}
+h2{font-size:clamp(2.1rem,7.2vw,6.5rem);max-width:16ch}
+.sub{margin-top:2rem;font-size:clamp(.65rem,1.3vw,.85rem);letter-spacing:.45em;padding-left:.45em;opacity:.85}
+.rule{width:80px;height:1px;background:var(--amber);margin:2.4rem auto 0}
+.btn{margin-top:3rem;display:inline-flex;align-items:center;justify-content:center;padding:1.2rem 2.8rem;border:1px solid var(--amber);color:var(--ink);text-decoration:none;font-size:.75rem;letter-spacing:.4em;padding-left:calc(2.8rem + .4em);background:rgba(10,7,5,.25);backdrop-filter:blur(4px);transition:background .5s,color .5s}
+.btn:hover{background:var(--amber);color:#0a0705}.btn:focus-visible,.burger:focus-visible,nav a:focus-visible{outline:1px solid var(--amber);outline-offset:6px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(1.6rem + env(safe-area-inset-top,0px)) clamp(1.2rem,4vw,4rem) 1.6rem;mix-blend-mode:normal}
+.logo{font-family:var(--serif);letter-spacing:.35em;font-size:1rem;color:var(--ink);text-decoration:none}
+.burger{width:34px;height:20px;background:none;border:0;cursor:pointer;position:relative}
+.burger i{position:absolute;right:0;height:1px;background:var(--ink);transition:.4s}
+.burger i:nth-child(1){top:6px;width:30px}.burger i:nth-child(2){top:13px;width:18px}
+.menu-open .burger i:nth-child(1){top:10px;width:30px;transform:rotate(45deg)}.menu-open .burger i:nth-child(2){top:10px;width:30px;transform:rotate(-45deg)}
+nav{position:fixed;inset:0;z-index:40;background:rgba(10,7,5,.97);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;opacity:0;pointer-events:none;transition:opacity .6s}
+.menu-open nav{opacity:1;pointer-events:auto}
+nav a{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.6rem);letter-spacing:.2em;color:var(--ink);text-decoration:none;padding-left:.2em}
+nav a:hover{color:var(--amber)}
+.scroll{position:absolute;z-index:3;bottom:calc(2.2rem + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.9rem;font-size:.62rem;letter-spacing:.5em;color:var(--amber)}
+.scroll span{padding-left:.5em}
+.scroll b{display:block;width:1px;height:48px;background:linear-gradient(var(--amber),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem}
+#pre .l{font-family:var(--serif);font-size:clamp(1.8rem,6vw,3.4rem);letter-spacing:.4em;padding-left:.4em}
+#pre .p{font-size:.7rem;letter-spacing:.5em;color:var(--amber);padding-left:.5em}
+#pre .bar{width:min(220px,50vw);height:1px;background:rgba(243,233,220,.15)}#pre .bar i{display:block;height:100%;width:0;background:var(--amber)}
+.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.sec{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20vh 6vw}
+.sec .bg{filter:brightness(.5) saturate(1.1) blur(1.5px)}.dim{background:rgba(10,7,5,.5)}
+.inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.5rem,5vw,5rem);max-width:1200px;width:100%;margin-top:4.5rem}
+.cat h3{font:400 clamp(1.3rem,2.2vw,1.9rem) var(--serif);letter-spacing:.25em;padding-left:.25em;color:var(--amber);margin-bottom:2.2rem}
+.dish{margin-bottom:2rem}.dish b{display:block;font:500 clamp(1.1rem,1.7vw,1.4rem)/1.2 var(--serif);letter-spacing:.14em}
+.dish em{display:block;font-style:normal;font-size:.66rem;letter-spacing:.2em;opacity:.65;margin:.5rem 0;line-height:1.7}.dish span{font-size:.8rem;letter-spacing:.25em;color:var(--amber)}
+.note{margin-top:3rem;font-size:.62rem;letter-spacing:.3em;opacity:.55;line-height:2}
+.lead{max-width:58ch;margin-top:2.6rem;font-size:clamp(.74rem,1.4vw,.92rem);line-height:2.2;letter-spacing:.18em;opacity:.88}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(2.5rem,7vw,6rem);margin-top:4.5rem}
+.num{display:block;font:300 clamp(2.8rem,6vw,5rem)/1 var(--serif);letter-spacing:.05em}
+.stats small{display:block;margin-top:.9rem;font-size:.6rem;letter-spacing:.35em;color:var(--amber);max-width:22ch}
+.foot{position:relative;background:#0a0705;padding:7rem 6vw 3rem;display:flex;flex-direction:column;align-items:center}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;max-width:1000px;width:100%;margin-top:4rem}
+.foot h4{font:400 1.2rem var(--serif);letter-spacing:.3em;padding-left:.3em;color:var(--amber);margin-bottom:1.1rem}
+.foot p{font-size:.7rem;letter-spacing:.25em;line-height:2.1;opacity:.8}.foot .copy{margin-top:5rem;opacity:.4;font-size:.6rem}
+.embers{position:fixed;inset:0;width:100%;height:100%;z-index:29;pointer-events:none;mix-blend-mode:screen}
+
+
+/* GLOBAL ART DIRECTION */
+:root{--ink:#fff7ec;--amber:#e2ad62;--amber-deep:#9b642d;--bg:#080604}
+html,body{max-width:100%;overflow-x:hidden}
+body,*{text-transform:uppercase}
+body{color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--amber);color:#160e07;text-shadow:none}
+::-moz-selection{background:var(--amber);color:#160e07;text-shadow:none}
+/* Hide the browser scrollbar without disabling scrolling */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+header{background:rgba(0,0,0,.96);mix-blend-mode:normal;padding-top:calc(1.35rem + env(safe-area-inset-top,0px));padding-bottom:1.35rem;border-bottom:1px solid rgba(226,173,98,.18);box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.logo{color:#fff7ec;text-shadow:0 2px 14px #000}
+.burger i{background:var(--amber)}
+/* Contrast layer on every photographic scene */
+.scene .shade{background:
+ radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.38) 0%,rgba(0,0,0,.72) 100%),
+ linear-gradient(90deg,rgba(0,0,0,.2),transparent 25%,transparent 75%,rgba(0,0,0,.2)),
+ linear-gradient(to bottom,rgba(0,0,0,.55) 0%,transparent 24%,transparent 72%,rgba(0,0,0,.72) 100%)}
+.scene .txt{max-width:100%;text-shadow:0 3px 22px rgba(0,0,0,.9)}
+h1,h2,.sub,.eyebrow,.scroll{color:#fff7ec;text-shadow:0 3px 24px rgba(0,0,0,.95)}
+.eyebrow{color:var(--amber);text-shadow:0 2px 12px #000;letter-spacing:.22em}
+.sub{opacity:1;letter-spacing:.16em}
+.rule{background:var(--amber);box-shadow:0 0 18px rgba(226,173,98,.45)}
+/* Editorial menu overlay: black canvas, warm halo, oversized index-free links */
+nav{overflow:hidden;isolation:isolate;gap:clamp(.65rem,2vh,1.35rem);padding:7rem 1.5rem 3rem;
+ background:
+ radial-gradient(ellipse at 50% 42%,rgba(126,75,31,.22),transparent 42%),
+ linear-gradient(145deg,#080604 0%,#17100a 52%,#050403 100%);
+}
+nav:before,nav:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(226,173,98,.16);border-radius:50%;width:min(72vw,720px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+nav:after{width:min(54vw,540px);border-color:rgba(226,173,98,.09)}
+nav a{position:relative;font-size:clamp(1.65rem,4.4vw,3.2rem);letter-spacing:.13em;padding:.35rem .7rem;color:#fff7ec;transition:color .35s,transform .45s,letter-spacing .45s;text-shadow:0 4px 20px #000}
+nav a:before{content:"";position:absolute;left:50%;bottom:.05rem;width:0;height:1px;background:var(--amber);transform:translateX(-50%);transition:width .4s}
+nav a:hover,nav a:focus-visible{color:var(--amber);letter-spacing:.2em;transform:translateY(-2px)}
+nav a:hover:before,nav a:focus-visible:before{width:72%}
+.menu-open nav a{animation:menuReveal .65s both}
+.menu-open nav a:nth-child(2){animation-delay:.05s}
+.menu-open nav a:nth-child(3){animation-delay:.1s}
+.menu-open nav a:nth-child(4){animation-delay:.15s}
+.menu-open nav a:nth-child(5){animation-delay:.2s}
+.menu-open nav a:nth-child(6){animation-delay:.25s}
+.menu-open nav a:nth-child(7){animation-delay:.3s}
+@keyframes menuReveal{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.menu-open header{background:#000}
+.btn{border:1px solid var(--amber);color:#160e07;background:linear-gradient(135deg,#f0c47e,#c8893f);box-shadow:0 10px 35px rgba(0,0,0,.35),0 0 28px rgba(226,173,98,.18);font-weight:800;letter-spacing:.12em;text-shadow:none;transition:transform .3s,filter .3s,box-shadow .3s}
+.btn:hover,.btn:focus-visible{background:linear-gradient(135deg,#ffe0a6,#d69a50);color:#100a05;transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 34px rgba(226,173,98,.3)}
+.btn-book{margin-top:3.4rem;padding:1.25rem 2.2rem;min-height:58px}
+.final-copy{gap:0;max-width:1000px}
+#s6.scene{padding-top:7rem;padding-bottom:7rem}
+#s6 h2{max-width:15ch;line-height:1.12;letter-spacing:.025em}
+#s6 .eyebrow{margin-bottom:1.7rem}
+#s6 .btn{margin-top:3rem}
+.sec{background:#0b0806}
+.sec .shade,.sec .dim{background:rgba(0,0,0,.68)}
+.sec h2,.sec h3,.sec p,.sec b,.sec em,.sec span,.foot h4,.foot p,.stats small,.num,.note{ text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.sec .lead{color:#fff7ec;opacity:1;letter-spacing:.055em;line-height:1.9}
+.dish em{color:#f4e8d8;opacity:.92}
+.dish span,.cat h3,.foot h4,.stats small{color:#f0bd76}
+.note{color:#f4e8d8;opacity:.82}
+.foot{background:#050403;border-top:1px solid rgba(226,173,98,.22)}
+.foot p{color:#fff7ec;opacity:.94;letter-spacing:.045em}
+.foot .copy{opacity:.65}
+:focus-visible{outline:2px solid var(--amber);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){nav a,.btn{transition:none!important}.menu-open nav a{animation:none!important}}
+
+/* TABLE RESERVATION FORM */
+.booking-scene{height:auto;min-height:100svh;padding:9rem 5vw 6rem}
+.booking-scene .txt{width:min(920px,100%);margin:0 auto}
+.booking-scene h2{max-width:18ch;font-size:clamp(2.5rem,7vw,6rem);margin-bottom:2.4rem}
+.booking-form{width:100%;padding:clamp(1.2rem,3vw,2.4rem);background:rgba(5,4,3,.78);border:1px solid rgba(226,173,98,.42);box-shadow:0 20px 70px rgba(0,0,0,.4);backdrop-filter:blur(14px);text-align:left}
+.booking-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.booking-form label{display:flex;flex-direction:column;gap:.55rem;color:#f0bd76;font-size:.65rem;letter-spacing:.16em}
+.booking-form input,.booking-form select,.booking-form textarea{width:100%;min-width:0;border:1px solid rgba(226,173,98,.35);border-radius:0;background:rgba(255,247,236,.06);color:#fff7ec;padding:.95rem 1rem;font:400 .85rem var(--sans);letter-spacing:.04em;outline:none}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{border-color:var(--amber);box-shadow:0 0 0 2px rgba(226,173,98,.13)}
+.booking-form input::placeholder,.booking-form textarea::placeholder{color:rgba(255,247,236,.48)}
+.booking-form select option{background:#100b07;color:#fff7ec}
+.booking-form textarea{resize:vertical;min-height:76px}
+.booking-wide{grid-column:1/-1}
+.booking-form .btn-book{margin:1.5rem 0 0;width:100%;cursor:pointer;font-family:var(--sans)}
+.booking-hint{margin-top:1rem;color:rgba(255,247,236,.68);font-size:.58rem;line-height:1.8;letter-spacing:.08em;text-align:center}
+.booking-status{min-height:1.2em;margin-top:.7rem;color:#f0bd76;font-size:.72rem;line-height:1.6;letter-spacing:.05em;text-align:center}
+/* PHONE + TABLET */
+@media(max-width:760px){
+ header{padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem 1rem;min-height:58px}
+ .logo{font-size:.84rem;letter-spacing:.2em}
+ .burger{width:38px;height:34px;padding:0}
+ .burger i:nth-child(1){top:12px}.burger i:nth-child(2){top:20px}
+ .menu-open .burger i:nth-child(1),.menu-open .burger i:nth-child(2){top:16px}
+ nav{gap:.65rem;padding:6rem 1rem 2.5rem}
+ nav a{font-size:clamp(1.45rem,7vw,2.25rem);letter-spacing:.12em;padding:.45rem .7rem}
+ nav:before{width:115vw}nav:after{width:86vw}
+ .booking-scene{min-height:100svh;padding:6.5rem 1rem 3.5rem}
+ .booking-scene h2{font-size:clamp(2.15rem,9vw,3.5rem);margin-bottom:1.5rem;max-width:13ch}
+ .booking-form{padding:1.1rem .9rem}
+ .booking-fields{grid-template-columns:1fr;gap:.9rem}
+ .booking-wide{grid-column:auto}
+ .booking-form input,.booking-form select,.booking-form textarea{font-size:16px;padding:.9rem .8rem}
+ .booking-hint{font-size:.55rem;letter-spacing:.035em}
+ .scene{height:auto;min-height:78svh;padding:6.5rem 1.1rem 5.2rem}
+ #s1.scene{min-height:92svh}
+ .bg{inset:-5%;width:110%;height:110%;object-position:center}
+ .txt{width:100%;padding:0 .25rem}
+ h1{font-size:clamp(3.1rem,15vw,6rem);line-height:1.04;letter-spacing:.07em;padding-left:.07em;overflow-wrap:anywhere}
+ h2{font-size:clamp(2.15rem,9.3vw,3.7rem);line-height:1.12;letter-spacing:.015em;max-width:13ch}
+ .eyebrow{font-size:.66rem;letter-spacing:.17em;margin-bottom:1rem;padding-left:.17em}
+ .sub{font-size:.72rem;letter-spacing:.1em;line-height:1.7;margin-top:1.15rem;padding:0 .2rem}
+ .rule{width:54px;margin-top:1.5rem}
+ .scroll{bottom:calc(1rem + env(safe-area-inset-bottom,0px));font-size:.6rem;letter-spacing:.15em;gap:.45rem}
+ .scroll b{height:25px}
+ .sec{min-height:auto;padding:6rem 1.15rem}
+ .sec .inner{max-width:38rem}
+ .sec h2{font-size:clamp(2.1rem,9vw,3.5rem);max-width:14ch}
+ .lead{font-size:.88rem;line-height:1.8;letter-spacing:.04em;margin-top:1.3rem}
+ .menu-grid,.fg{grid-template-columns:1fr;gap:1.4rem}
+ .menu-grid{margin-top:2rem}
+ .cat{padding:1.1rem 0;border-top:1px solid rgba(226,173,98,.28)}
+ .cat h3{font-size:1.4rem;letter-spacing:.09em;margin-bottom:1.2rem}
+ .dish{margin-bottom:1.3rem}
+ .dish b{font-size:1.12rem;line-height:1.3;letter-spacing:.025em}
+ .dish em{font-size:.78rem;line-height:1.6;letter-spacing:.035em;margin:.4rem 0}
+ .dish span{font-size:.8rem;letter-spacing:.07em}
+ .note{font-size:.68rem;letter-spacing:.045em;line-height:1.75;margin-top:1.5rem}
+ .stats{gap:1.5rem 1.8rem;margin-top:2.2rem}
+ .num{font-size:2.6rem}
+ .stats small{font-size:.64rem;letter-spacing:.07em;max-width:17ch}
+ .btn{font-size:.72rem;letter-spacing:.08em;padding:1rem 1.15rem;min-height:52px;max-width:100%;text-align:center}
+ #s6.scene{min-height:82svh;padding:7rem 1.1rem 6rem}
+ #s6 h2{font-size:clamp(2.25rem,9.7vw,3.8rem);max-width:12ch;line-height:1.15}
+ #s6 .eyebrow{margin-bottom:1.2rem}
+ #s6 .btn{margin-top:2.4rem;width:min(100%,330px)}
+ .foot{padding:4.2rem 1.2rem 2rem}
+ .fg{gap:1.6rem;margin-top:2.3rem}
+ .foot h4{font-size:1.1rem;letter-spacing:.12em;margin-bottom:.6rem}
+ .foot p{font-size:.78rem;line-height:1.8;letter-spacing:.035em}
+ .foot .copy{margin-top:2.8rem;font-size:.62rem;line-height:1.7}
+}
+@media(max-width:390px){
+ .scene{padding-left:.9rem;padding-right:.9rem}
+ h2{font-size:clamp(2rem,9vw,3rem)}
+ .lead{font-size:.82rem}
+ .dish b{font-size:1.05rem}
+ nav a{font-size:1.4rem}
+ #s6 .btn{font-size:.67rem;padding:.95rem .75rem}
+}
+@media(orientation:landscape) and (max-width:900px){
+ .scene{min-height:115svh}
+ #s1.scene{min-height:125svh}
+ .sec{padding-top:5rem;padding-bottom:5rem}
+}
+</style>
+</head>
+<body>
+<div id="pre"><div class="l">PAULANER</div><div class="bar"><i></i></div><div class="p"><span id="pct">0</span> %</div></div>
+<header><a class="logo" href="#s1" data-go="#s1">PAULANER</a><button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button></header>
+<nav id="site-nav" aria-label="Основная навигация"><a href="#s2" data-go="#s2">АТМОСФЕРА</a><a href="#s3" data-go="#s3">ПИВОВАРЕНИЕ</a><a href="#s4" data-go="#s4">КУХНЯ</a><a href="#s5" data-go="#s5">МОМЕНТЫ</a><a href="#menu" data-go="#menu">МЕНЮ</a><a href="#about" data-go="#about">О НАС</a><a href="#s6" data-go="#s6">БРОНЬ</a></nav>
+<div class="grain"></div>
+
+<main id="main">
+<section class="scene" id="s1"><img class="bg" src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=2400&q=88" alt="Бокал золотистого пива в тёплом свете" style="object-position:72% 50%"><div class="shade"></div>
+<div class="txt"><h1>Paulaner</h1><p class="sub">Один вечер. Одна история.</p></div>
+<div class="scroll"><span>Листайте</span><b></b></div></section>
+
+<section class="scene" id="s2"><img class="bg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2400&q=88" alt="Тёплый интерьер баварского ресторана"><div class="shade"></div>
+<div class="txt"><h2>Атмосфера Баварии</h2><div class="rule"></div></div></section>
+
+<section class="scene" id="s3"><img class="bg" src="https://images.unsplash.com/photo-1445140463371-d8036feedc2f?auto=format&fit=crop&w=2400&q=88" alt="Пивоваренное производство и процесс создания пива"><div class="shade"></div>
+<div class="txt"><h2>Искусство пивоварения</h2><div class="rule"></div></div></section>
+
+<section class="scene" id="s4"><img class="bg" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2400&q=88" alt="Традиционное блюдо баварской кухни"><div class="shade"></div>
+<div class="txt"><h2>Вкус традиции</h2><div class="rule"></div></div></section>
+
+<section class="scene" id="s5"><img class="bg" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=2400&q=88" alt="Друзья за общим столом в ресторане"><div class="shade"></div>
+<div class="txt"><h2>Моменты, которые объединяют</h2><div class="rule"></div></div></section>
+
+<section class="sec" id="menu"><img class="bg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2400&q=88" alt="Сервировка стола в ресторане"><div class="shade dim"></div>
+<div class="inner"><p class="eyebrow rv">ИЗ НАШЕЙ КУХНИ</p><h2 class="rv">Меню</h2><div class="rule rv"></div>
+<div class="menu-grid">
+<div class="cat rv"><h3>Закуски</h3>
+<div class="dish"><b>Обатцда с брецелем</b><em>Сырный крем из камамбера, лук, паприка</em><span>9,50</span></div>
+<div class="dish"><b>Пара белых колбасок</b><em>Сладкая горчица, брецель</em><span>11,90</span></div>
+<div class="dish"><b>Мюнхенский колбасный салат</b><em>Лук, огурцы, уксусная заправка</em><span>13,50</span></div></div>
+<div class="cat rv"><h3>Основные блюда</h3>
+<div class="dish"><b>Свиная рулька</b><em>Булочные кнедли, соус на тёмном пиве, капустный салат</em><span>21,90</span></div>
+<div class="dish"><b>Свиное жаркое</b><em>Хрустящая корочка, картофельные кнедли, красная капуста</em><span>19,50</span></div>
+<div class="dish"><b>Венский шницель</b><em>Телятина, картофельно-огуречный салат, брусника</em><span>24,50</span></div></div>
+<div class="cat rv"><h3>Пиво и десерты</h3>
+<div class="dish"><b>Мюнхенское светлое</b><em>Свежее из бочки · 0,5 л</em><span>5,60</span></div>
+<div class="dish"><b>Пшеничное нефильтрованное</b><em>Неосветлённое · 0,5 л</em><span>5,90</span></div>
+<div class="dish"><b>Сальватор Доппельбок</b><em>Крепкое, солодовое · 0,5 л</em><span>6,40</span></div>
+<div class="dish"><b>Кайзершмарн</b><em>Сахарная пудра, тушёные сливы</em><span>11,50</span></div></div>
+</div><p class="note rv">Все цены в евро, включая НДС · Блюда дня меняются ежедневно</p></div></section>
+
+<section class="sec" id="about"><img class="bg" src="https://images.unsplash.com/photo-1731688687548-16c5da917c11?auto=format&fit=crop&w=2400&q=88" alt="Пивоваренное производство"><div class="shade dim"></div>
+<div class="inner"><p class="eyebrow rv">НАША ИСТОРИЯ</p><h2 class="rv">С 1634 года в Мюнхене</h2><div class="rule rv"></div>
+<p class="lead rv">В 1634 году монахи ордена минимов, последователи святого Франциска из Паолы, основали в Мюнхене монастырскую пивоварню. К Великому посту они варили крепкое пиво, из которого родился Сальватор. И сегодня каждое Paulaner варится по баварскому закону о чистоте пива 1516 года и подаётся там, где ему место: за длинным деревянным столом, в самом центре жизни.</p>
+<div class="stats rv"><div><span class="num" data-to="1634">0</span><small>Основана</small></div><div><span class="num" data-to="1516">0</span><small>Закон о чистоте пива</small></div><div><span class="num" data-to="4">0</span><small>Вода · Солод · Хмель · Дрожжи</small></div></div></div></section>
+
+<section class="scene booking-scene" id="s6"><img class="bg" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2400&q=88" alt="Атмосферный интерьер ресторана"><div class="shade"></div>
+<div class="txt final-copy">
+  <h2>Ваш вечер начинается здесь</h2>
+  <form class="booking-form" id="booking-form">
+    <div class="booking-fields">
+      <label>Ваше имя<input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+49 ..." required></label>
+      <label>Дата<input name="date" type="date" required></label>
+      <label>Время<input name="time" type="time" required></label>
+      <label>Количество гостей<select name="guests" required><option value="" disabled selected>Выберите</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9+</option></select></label>
+      <label class="booking-wide">Пожелания<textarea name="message" rows="2" placeholder="Особые пожелания (необязательно)"></textarea></label>
+    </div>
+    <button class="btn btn-book" type="submit">Отправить заявку</button>
+    <p class="booking-hint">ОТПРАВКА ЗАЯВКИ НЕ ЯВЛЯЕТСЯ ПОДТВЕРЖДЕНИЕМ БРОНИ. МЫ СВЯЖЕМСЯ С ВАМИ ДЛЯ ПОДТВЕРЖДЕНИЯ.</p>
+    <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+</main>
+<footer class="foot" id="contact"><div class="rule"></div><div class="fg">
+<div><h4>Часы работы</h4><p>Ежедневно 11:00 – 24:00</p><p>Кухня до 22:30</p></div>
+<div><h4>Адрес</h4><p>Мюнхен · Бавария</p><p>Германия</p></div>
+<div><h4>Контакты</h4><p>+49 89 000 000 00</p><p>tisch@paulaner-demo.de</p></div></div>
+<p class="copy">© 2026 Paulaner Wirtshaus · Демо-контент</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+/* Фотографии сцен заданы непосредственно в HTML.
+   Для замены достаточно изменить src у соответствующего .bg. */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = innerWidth < 700;
+const K = mobile ? 0.22 : 0.82;               // Amplitude der Kamera (mobil weicher)
+const $ = s => document.querySelector(s);
+let lenis;
+
+/* Kamerafahrten pro Szene: from -> to (Skalierung, x%, y%) */
+const CAM = {
+  s1:{from:{scale:1,xPercent:0,yPercent:0},to:{scale:1+.28*K,xPercent:-3*K,yPercent:2*K}},        // Zoom-in
+  s2:{from:{scale:1.2,xPercent:-3*K,yPercent:7*K},to:{scale:1.2,xPercent:3*K,yPercent:-7*K}},    // Pan nach oben, diagonal
+  s3:{from:{scale:1+.4*K,xPercent:0,yPercent:0},to:{scale:1,xPercent:0,yPercent:0}},              // Zoom-out
+  s4:{from:{scale:1.2,xPercent:0,yPercent:-8*K},to:{scale:1.2,xPercent:0,yPercent:8*K}},         // Pan von oben nach unten
+  s5:{from:{scale:1.25,xPercent:-8*K,yPercent:0},to:{scale:1.25,xPercent:8*K,yPercent:0}},       // links -> rechts
+  s6:{from:{scale:1+.35*K,xPercent:0,yPercent:-3*K},to:{scale:1,xPercent:0,yPercent:0}}            // Weitwinkel-Rückzug
+};
+
+function initScenes(){
+  Object.keys(CAM).forEach((id,i)=>{
+    const sc = document.getElementById(id), bg = sc.querySelector('.bg'), tx = sc.querySelector('.txt');
+    const last = id==='s6', first = id==='s1';
+    gsap.set(bg,CAM[id].from);
+    if(reduce){ gsap.set(bg,{clearProps:'all'}); return; }
+    const tl = gsap.timeline({scrollTrigger:{trigger:sc,start:mobile?'top bottom':'top top',end:mobile?'bottom top':'+=100%',pin:!mobile,scrub:mobile?.45:.7,anticipatePin:1}});
+    tl.to(bg,{...CAM[id].to,ease:'none',duration:1},0);
+    if(!first) tl.fromTo(tx,{opacity:0,y:40*K,scale:.96},{opacity:1,y:0,scale:1,duration:.25,ease:'power2.out'},0.05);
+    if(!last) tl.to(tx,{opacity:0,y:-40*K,scale:1.04,duration:.2,ease:'power1.in'},.8);
+    if(first){ tl.to('.scroll',{opacity:0,duration:.1},0); }
+  });
+}
+
+function extras(){
+  document.querySelectorAll('.sec').forEach(s=>{ if(!reduce) gsap.fromTo(s.querySelector('.bg'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}}); });
+  if(!reduce) gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{opacity:0,y:36,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+  document.querySelectorAll('.num').forEach(n=>{const to=+n.dataset.to,o={v:0};
+    if(reduce){n.textContent=to;return}
+    ScrollTrigger.create({trigger:n,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:2.4,ease:'power2.out',onUpdate:()=>n.textContent=Math.round(o.v)})});});
+  if(!reduce) embers();
+}
+function embers(){
+  const c=document.createElement('canvas');c.className='embers';document.body.appendChild(c);
+  const x=c.getContext('2d'),d=Math.min(devicePixelRatio,2);let w,h;
+  const rs=()=>{w=c.width=innerWidth*d;h=c.height=innerHeight*d};rs();addEventListener('resize',rs);
+  const P=Array.from({length:mobile?8:16},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.00012+.00004,p:Math.random()*6,a:Math.random()*.22+.08}));
+  gsap.ticker.add(t=>{x.clearRect(0,0,w,h);P.forEach(p=>{p.y-=p.s*16;p.x+=Math.sin(t*.4+p.p)*.0003;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+    const al=p.a*(.6+.4*Math.sin(t*1.5+p.p)),R=p.r*d*4,g=x.createRadialGradient(p.x*w,p.y*h,0,p.x*w,p.y*h,R);
+    g.addColorStop(0,`rgba(255,196,110,${al})`);g.addColorStop(1,'rgba(255,160,60,0)');x.fillStyle=g;x.beginPath();x.arc(p.x*w,p.y*h,R,0,6.283);x.fill();});});
+}
+function intro(){
+  if(!reduce){
+    lenis = new Lenis({lerp:.095,smoothWheel:true,syncTouch:false,wheelMultiplier:.9,touchMultiplier:1.05});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  initScenes(); extras();
+  if(!reduce){
+    gsap.from('#s1 h1',{opacity:0,y:30,letterSpacing:'.3em',duration:2.2,ease:'power3.out',delay:.2});
+    gsap.from('#s1 .sub,#s1 .scroll',{opacity:0,duration:1.6,delay:1.2});
+    gsap.fromTo('#s1 .bg',{scale:1.15},{scale:1,duration:3,ease:'power2.out',immediateRender:false,delay:0,onComplete:()=>ScrollTrigger.refresh()});
+  }
+  ScrollTrigger.refresh();
+}
+
+/* Menü */
+const burger = $('.burger');
+function setMenu(open){
+  document.body.classList.toggle('menu-open',open);
+  burger.setAttribute('aria-expanded',String(open));
+  burger.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');
+}
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); setMenu(false);
+  const t=document.querySelector(a.dataset.go); if(!t) return; if(!lenis){t.scrollIntoView({behavior:reduce?'auto':'smooth'});return;}
+  if(t.classList.contains('sec')){lenis.scrollTo(t,{duration:2});return}
+  const st=ScrollTrigger.getAll().find(s=>s.trigger===t);
+  lenis.scrollTo(st? st.start + (t.id==='s6'? (st.end-st.start)*.6:(st.end-st.start)*.35):0,{duration:2});
+}));
+
+/* Reservation form: opens the visitor's email app with the request prefilled.
+   A real booking is confirmed only after the restaurant replies. */
+const bookingForm = $('#booking-form');
+if(bookingForm){
+  bookingForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!bookingForm.reportValidity()) return;
+    const fd = new FormData(bookingForm);
+    const subject = encodeURIComponent('Заявка на бронирование столика Paulaner');
+    const body = encodeURIComponent(
+      `Имя: ${fd.get('name')}\\nТелефон: ${fd.get('phone')}\\nДата: ${fd.get('date')}\\nВремя: ${fd.get('time')}\\nГостей: ${fd.get('guests')}\\nПожелания: ${fd.get('message') || '—'}`
+    );
+    $('#booking-status').textContent = 'ОТКРЫВАЕМ ПОЧТОВУЮ ПРОГРАММУ ДЛЯ ОТПРАВКИ ЗАЯВКИ.';
+    window.location.href = `mailto:tisch@paulaner-demo.de?subject=${subject}&body=${body}`;
+  });
+}
+
+/* Preloader */
+(function(){
+  const imgs=[...document.images]; let done=0; const o={v:0};
+  const bump=()=>{done++};
+  imgs.forEach(im=> im.complete? bump(): (im.onload=im.onerror=bump));
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  gsap.to(o,{v:100,duration:1.8,ease:'power1.inOut',onUpdate(){
+    const cap = imgs.length ? (done/imgs.length)*100 : 100; if(o.v>cap){ o.v=cap; }
+    const val=Math.round(o.v); $('#pct').textContent=val; $('#pre .bar i').style.width=val+'%';
+  },onComplete(){
+    fontsReady.then(()=>{
+      gsap.to('#pre',{opacity:0,duration:1,onComplete:()=>$('#pre').remove()});
+      intro();
+    });
+  }});
+})();
+</script>
+</body>
+</html>
